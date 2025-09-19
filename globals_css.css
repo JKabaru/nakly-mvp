@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-gothic;
+    background: linear-gradient(135deg, #0a0a0b 0%, #18181b 50%, #27272a 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  /* Scrollbar styling for gothic theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gothic-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gothic-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gothic-500;
+  }
+
+  /* Custom selection colors */
+  ::selection {
+    @apply bg-primary/20 text-primary;
+  }
+
+  /* Focus styles for accessibility */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary/50;
+  }
+}
+
+@layer components {
+  /* Gothic Card Component */
+  .gothic-card {
+    @apply bg-gradient-card border border-gothic-800 rounded-lg shadow-lg backdrop-blur-sm;
+    background: rgba(26, 26, 27, 0.8);
+    border: 1px solid rgba(63, 63, 70, 0.3);
+  }
+
+  /* Gothic Button Variants */
+  .btn-gothic-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 
+           border border-gothic-700 rounded-md px-4 py-2 
+           transition-all duration-200 hover:shadow-lg hover:shadow-primary/20
+           focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-background;
+  }
+
+  .btn-gothic-secondary {
+    @apply bg-gothic-800 text-gothic-200 hover:bg-gothic-700 
+           border border-gothic-600 rounded-md px-4 py-2 
+           transition-all duration-200 hover:shadow-md
+           focus:ring-2 focus:ring-gothic-500/50 focus:ring-offset-2 focus:ring-offset-background;
+  }
+
+  /* Gothic Input Styles */
+  .input-gothic {
+    @apply bg-gothic-900/50 border border-gothic-700 rounded-md px-3 py-2 
+           text-gothic-200 placeholder-gothic-500
+           focus:border-primary focus:ring-1 focus:ring-primary/50
+           transition-all duration-200;
+  }
+
+  /* Gothic Navigation */
+  .nav-gothic {
+    @apply bg-gothic-950/80 backdrop-blur-md border-b border-gothic-800;
+  }
+
+  /* Glow effects for important elements */
+  .glow-primary {
+    @apply shadow-lg shadow-primary/20;
+  }
+
+  .glow-accent {
+    @apply shadow-lg shadow-accent/20;
+  }
+
+  /* Data visualization enhancements */
+  .chart-container {
+    @apply bg-gothic-900/30 rounded-lg p-4 border border-gothic-800/50;
+  }
+
+  /* Loading animations */
+  .loading-shimmer {
+    background: linear-gradient(90deg, 
+      rgba(63, 63, 70, 0.1) 0%, 
+      rgba(113, 113, 122, 0.2) 50%, 
+      rgba(63, 63, 70, 0.1) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* Status indicators */
+  .status-success {
+    @apply bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full px-3 py-1 text-sm;
+  }
+
+  .status-warning {
+    @apply bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-full px-3 py-1 text-sm;
+  }
+
+  .status-error {
+    @apply bg-red-500/10 text-red-400 border border-red-500/20 rounded-full px-3 py-1 text-sm;
+  }
+
+  .status-running {
+    @apply bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-full px-3 py-1 text-sm animate-pulse;
+  }
+}
+
+/* Custom utilities for specific components */
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #c0c0c0, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-gradient {
+    border-image: linear-gradient(135deg, rgba(192, 192, 192, 0.3), rgba(255, 255, 255, 0.1)) 1;
+  }
+
+  .backdrop-gothic {
+    backdrop-filter: blur(10px) saturate(180%);
+    background: rgba(10, 10, 11, 0.8);
+  }
+}

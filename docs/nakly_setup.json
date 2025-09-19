@@ -1,0 +1,30 @@
+{
+  "project_name": "nakly-mvp",
+  "description": "Nakly Backtesting Service - Model-agnostic platform for evaluating LLMs on macroeconomic forecasting",
+  "architecture": {
+    "frontend": "Next.js 14+ with App Router",
+    "ui_framework": "Shadcn/UI + Tailwind CSS",
+    "auth": "Clerk (Free Tier)",
+    "database": "Supabase (PostgreSQL)",
+    "state_management": "Zustand",
+    "charts": "Recharts",
+    "animation": "Framer Motion",
+    "deployment": "Vercel"
+  },
+  "core_features": {
+    "milestone_1": {
+      "backtest_configuration": "Step-by-step wizard for experiment definition",
+      "data_ingestion": "Trading Economics API integration with pre-fetch strategy",
+      "simulation_engine": "Sequential tick loop with strict vintage cutoffs",
+      "evaluation_basic": "Directional and Magnitude scoring (DS/MS)",
+      "results_dashboard": "Simple leaderboard and tick logs"
+    }
+  },
+  "key_technical_decisions": {
+    "api_strategy": "Pre-fetch full datasets to avoid runtime API delays",
+    "prompt_engineering": "Deterministic, hashable prompts for fairness across models",
+    "governance": "Immutable logs with manifest-backed auditability",
+    "scoring": "Multi-dimensional evaluation (accuracy + coherence)",
+    "scalability": "Redis caching + PostgreSQL partitioning by country/indicator"
+  }
+}
