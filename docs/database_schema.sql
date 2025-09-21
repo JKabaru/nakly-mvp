@@ -1,4 +1,4 @@
--- Nakly MVP Database Schema for Supabase
+-- Nakly MVP Database Schema (Corrected)
 -- Based on GlobalPulse specification with production-ready optimizations
 
 -- Enable necessary extensions
@@ -73,8 +73,8 @@ CREATE TABLE indicators (
 
 -- Historical time series data (partitioned by country and year)
 CREATE TABLE series_raw (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    country_code VARCHAR(3) NOT NULL,
+    id UUID NOT NULL,
+    country_code VARCHAR(3) NOT NULL REFERENCES countries(code),
     indicator_id UUID NOT NULL REFERENCES indicators(id),
     date DATE NOT NULL,
     value_raw DECIMAL(20,6),
@@ -85,6 +85,7 @@ CREATE TABLE series_raw (
     vintage_date DATE NOT NULL, -- When this data point was first available
     ingestion_ts TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
     hash VARCHAR(64), -- SHA-256 of raw data
+    PRIMARY KEY (id, country_code), -- CORRECTED: Primary key must include partitioning column
     UNIQUE(country_code, indicator_id, date, vintage_date)
 ) PARTITION BY HASH(country_code);
 
@@ -97,12 +98,15 @@ CREATE TABLE series_raw_3 PARTITION OF series_raw FOR VALUES WITH (modulus 4, re
 -- Normalized series data
 CREATE TABLE series_norm (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    series_raw_id UUID NOT NULL REFERENCES series_raw(id),
+    series_raw_id UUID NOT NULL, -- Part of composite foreign key
+    country_code VARCHAR(3) NOT NULL, -- Part of composite foreign key
     value DECIMAL(20,6),
     unit_canonical VARCHAR(50),
     quality_flag VARCHAR(50), -- 'good', 'interpolated', 'sparse', etc.
     transform_notes TEXT,
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    -- CORRECTED: Foreign key must reference the composite primary key
+    FOREIGN KEY (series_raw_id, country_code) REFERENCES series_raw(id, country_code)
 );
 
 -- Taxonomy mapping decisions (country-specific)
@@ -288,12 +292,12 @@ CREATE POLICY public_read_completed_evaluations ON evaluations FOR SELECT USING 
 
 -- Functions for data integrity and business logic
 CREATE OR REPLACE FUNCTION update_updated_at_column()
-RETURNS TRIGGER AS $
+RETURNS TRIGGER AS $$
 BEGIN
     NEW.updated_at = NOW();
     RETURN NEW;
 END;
-$ language 'plpgsql';
+$$ language plpgsql;
 
 -- Trigger to update updated_at column
 CREATE TRIGGER update_users_updated_at BEFORE UPDATE ON users
@@ -304,7 +308,7 @@ CREATE OR REPLACE FUNCTION calculate_composite_score(
     p_directional_acc DECIMAL,
     p_smape DECIMAL,
     p_coherence_score DECIMAL
-) RETURNS DECIMAL AS $
+) RETURNS DECIMAL AS $$
 DECLARE
     normalized_acc DECIMAL;
     normalized_smape DECIMAL;
@@ -325,11 +329,11 @@ BEGIN
     
     RETURN ROUND(composite, 2);
 END;
-$ LANGUAGE plpgsql;
+$$ LANGUAGE plpgsql;
 
 -- Trigger to auto-calculate composite score on evaluation insert/update
 CREATE OR REPLACE FUNCTION auto_calculate_composite_score()
-RETURNS TRIGGER AS $
+RETURNS TRIGGER AS $$
 BEGIN
     NEW.score_composite = calculate_composite_score(
         NEW.directional_acc,
@@ -338,7 +342,7 @@ BEGIN
     );
     RETURN NEW;
 END;
-$ LANGUAGE plpgsql;
+$$ LANGUAGE plpgsql;
 
 CREATE TRIGGER auto_composite_score BEFORE INSERT OR UPDATE ON evaluations
     FOR EACH ROW EXECUTE FUNCTION auto_calculate_composite_score();

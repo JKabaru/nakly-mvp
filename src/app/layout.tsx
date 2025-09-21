@@ -1,14 +1,12 @@
-// Main application layout for Nakly MVP
-// Gothic theme with Clerk authentication and Supabase integration
-
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import { ClerkProvider } from '@clerk/nextjs';
 import { ThemeProvider } from '@/components/providers/theme-provider';
-import { Toaster } from '@/components/ui/toast';
+import { Toaster } from '@/components/ui/toaster';
 import { AppProvider } from '@/components/providers/app-provider';
 import { Navigation } from '@/components/navigation';
 import { dark } from '@clerk/themes';
+
 import './globals.css';
 
 const inter = Inter({ subsets: ['latin'] });
@@ -35,40 +33,6 @@ export const metadata: Metadata = {
   },
 };
 
-// Clerk appearance customization for Gothic theme
-const clerkAppearance = {
-  baseTheme: dark,
-  variables: {
-    colorPrimary: '#c0c0c0',
-    colorPrimaryText: '#0a0a0b',
-    colorBackground: '#0a0a0b',
-    colorInputBackground: '#18181b',
-    colorInputText: '#e4e4e7',
-    borderRadius: '0.5rem',
-  },
-  elements: {
-    formButtonPrimary: 
-      'bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-200 shadow-lg hover:shadow-primary/20',
-    card: 
-      'bg-gradient-card border border-gothic-800 rounded-lg shadow-lg backdrop-blur-sm',
-    headerTitle: 
-      'text-gradient font-bold text-2xl',
-    headerSubtitle: 
-      'text-gothic-400',
-    socialButtonsBlockButton:
-      'border-gothic-700 hover:border-primary/50 hover:bg-gothic-800/50 transition-all duration-200',
-    formFieldInput:
-      'input-gothic bg-gothic-900/50 border-gothic-700 focus:border-primary focus:ring-primary/50',
-    footerActionLink:
-      'text-primary hover:text-primary/80 transition-colors duration-200',
-  },
-  layout: {
-    socialButtonsPlacement: 'bottom',
-    socialButtonsVariant: 'blockButton',
-    logoPlacement: 'inside',
-  },
-};
-
 export default function RootLayout({
   children,
 }: {
@@ -76,7 +40,38 @@ export default function RootLayout({
 }) {
   return (
     <ClerkProvider
-      appearance={clerkAppearance}
+      appearance={{
+        baseTheme: dark,
+        variables: {
+          colorPrimary: '#c0c0c0',
+          colorText: '#e4e4e7',
+          colorBackground: '#0a0a0b',
+          colorInputBackground: '#18181b',
+          colorInputText: '#e4e4e7',
+          borderRadius: '0.5rem',
+        },
+        elements: {
+          formButtonPrimary:
+            'bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-200 shadow-lg hover:shadow-primary/20',
+          card:
+            'bg-gradient-card border border-gothic-800 rounded-lg shadow-lg backdrop-blur-sm',
+          headerTitle:
+            'text-gradient font-bold text-2xl',
+          headerSubtitle:
+            'text-gothic-400',
+          socialButtonsBlockButton:
+            'border-gothic-700 hover:border-primary/50 hover:bg-gothic-800/50 transition-all duration-200',
+          formFieldInput:
+            'input-gothic bg-gothic-900/50 border-gothic-700 focus:border-primary focus:ring-primary/50',
+          footerActionLink:
+            'text-primary hover:text-primary/80 transition-colors duration-200',
+        },
+        layout: {
+          socialButtonsPlacement: 'bottom' as const,
+          socialButtonsVariant: 'blockButton' as const,
+          logoPlacement: 'inside' as const,
+        },
+      }}
       publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}
     >
       <html lang="en" className="dark" suppressHydrationWarning>

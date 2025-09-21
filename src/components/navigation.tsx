@@ -147,6 +147,7 @@ export function Navigation() {
     return content;
   };
 
+  // The main Navigation component's return statement starts here
   return (
     <aside 
       className={cn(
@@ -212,3 +213,7 @@ export function Navigation() {
             )}
           </div>
         </div>
+      )}
+    </aside>
+  );
+}
